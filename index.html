@@ -189,7 +189,6 @@ tr:last-child td{border-bottom:0}
 th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--sunken);white-space:nowrap}
 td.k{font-weight:600;white-space:nowrap}
 td.t{font-weight:600;min-width:120px}
-tr.sum td{font-weight:700;background:var(--sunken)}
 td .due{font-family:var(--font-mono);white-space:nowrap}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -357,7 +356,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </article>
         <article class="phase">
           <div class="tag"><span class="swatch" style="background:var(--w6)"></span><span class="lbl">Tổng kết</span><span class="dates">Sau 06/01</span></div>
-          <div class="body"><h3>Phản hồi kết quả và nguyện vọng ngành</h3><p class="muted">Phản hồi kết quả Foundation và thu nguyện vọng ngành. Lịch cụ thể sẽ được thông báo trên group chung. Ngành của từng team sẽ được công bố khi kỳ tiếp theo bắt đầu.</p></div>
+          <div class="body"><h3>Góp ý report và nguyện vọng ngành</h3><p class="muted">Góp ý report cho từng team và thu nguyện vọng ngành. Lịch cụ thể sẽ được thông báo trên group chung. Ngành của từng team sẽ được công bố khi kỳ tiếp theo bắt đầu.</p></div>
         </article>
       </div>
     </section>
@@ -395,7 +394,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="view" id="v-de-bai" hidden>
     <div class="notice">
       <b>Một report dạng slide deck, không thuyết trình</b>
-      <p>Mỗi team nộp <b>01 slide deck (PDF)</b> trước <b>23:59 ngày 06/01/2027</b>, đi theo cấu trúc 04 phần dưới đây. Phần mô tả, chỉ báo và số slide là gợi ý để các bạn định hướng; team tự quyết cách triển khai, miễn bám đúng cấu trúc và các yêu cầu về output.</p>
+      <p>Mỗi team nộp <b>01 slide deck (PDF)</b> trước <b>23:59 ngày 06/01/2027</b>, đi theo cấu trúc 04 phần dưới đây. Phần mô tả, chỉ báo và số slide là gợi ý để các bạn định hướng; team tự quyết cách triển khai, miễn bám đúng cấu trúc và các yêu cầu về output. Đây là training nội bộ nên report không chấm điểm.</p>
     </div>
 
     <section>
@@ -550,22 +549,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </ul>
       </div>
     </section>
-
-    <section class="part">
-      <div class="part-head"><span class="part-no">ĐÁNH GIÁ</span><h2>Cách chấm điểm</h2><span class="part-meta">Thang 100 điểm, chấm trên slide deck</span></div>
-      <div class="tbl"><table>
-        <thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Đạt điểm cao khi</th></tr></thead>
-        <tbody>
-          <tr><td class="t">Vĩ mô Việt Nam (Phần 1)</td><td class="k mono">20</td><td>Nói rõ nền kinh tế đang ở đâu trong chu kỳ và giải thích được vì sao, không chỉ liệt kê số.</td></tr>
-          <tr><td class="t">Tổng quan 05 ngành (Phần 2)</td><td class="k mono">20</td><td>Đủ 05 ngành theo cùng một bố cục, đúng KPI và cách định giá đặc thù của từng ngành.</td></tr>
-          <tr><td class="t">Vĩ mô → Ngành &amp; Outlook 2027 <span style="white-space:nowrap">(Phần 3–4)</span></td><td class="k mono">30</td><td>Kênh truyền dẫn rõ từng bước. Kịch bản có giả định bằng số và dẫn tới kết luận cho từng ngành.</td></tr>
-          <tr><td class="t">Dữ liệu &amp; nguồn</td><td class="k mono">15</td><td>Số liệu mới và nhất quán giữa các slide, có nguồn và kỳ dữ liệu, tách rõ thực tế, ước tính và dự báo.</td></tr>
-          <tr><td class="t">Chất lượng slide deck</td><td class="k mono">15</td><td>Đúng 06 yêu cầu về output. Người đọc hiểu được report mà không cần nghe trình bày.</td></tr>
-          <tr class="sum"><td>Tổng</td><td class="mono">100</td><td></td></tr>
-        </tbody>
-      </table></div>
-      <p class="muted" style="font-size:.88rem">Foundation không còn bài kiểm tra cá nhân. Kết quả chỉ dựa trên slide deck của team.</p>
-    </section>
   </div>
 
   <!-- ============ TEAM ============ -->
@@ -648,7 +631,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <ul class="clean">
         <li>Chỉ tải vào thư mục của team mình; không mở, sửa hay xóa file trong thư mục của team khác.</li>
-        <li>Để file slide gốc và bảng số liệu (nếu có) trong cùng thư mục, đặt tên <span class="mono">TeamA_Slides</span> và <span class="mono">TeamA_Data</span>. File được chấm là bản PDF.</li>
+        <li>Để file slide gốc và bảng số liệu (nếu có) trong cùng thư mục, đặt tên <span class="mono">TeamA_Slides</span> và <span class="mono">TeamA_Data</span>. Bản nộp chính thức là file PDF.</li>
         <li>Report tải lên sau 23:59 ngày 06/01/2027 được ghi nhận là nộp trễ.</li>
         <li>Mở lại file PDF trước khi nộp: kiểm tra font, biểu đồ và đường link không bị lỗi.</li>
       </ul>
@@ -716,7 +699,7 @@ const KEYDATES=[
 function tickNext(){
   const now=new Date(); const nx=KEYDATES.find(e=>e.dl&&e.t>now);
   $("keydates").innerHTML=KEYDATES.map(e=>`<li class="${e===nx?"now":e.t<=now?"past":""}${e.big?" big":""}"><span class="kd">${e.lab}</span><span>${e.what}${e.dl?" · 23:59":""}</span></li>`).join("");
-  if(!nx){$("next-when").textContent="Đã hết hạn nộp";$("next-what").textContent="Kết quả sẽ được thông báo trên group chung";$("next-date").textContent="";return}
+  if(!nx){$("next-when").textContent="Đã hết hạn nộp";$("next-what").textContent="Lịch góp ý report sẽ được thông báo trên group chung";$("next-date").textContent="";return}
   const ms=nx.t-now, d=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5);
   $("next-when").textContent=d>0?`${d} ngày ${hh} giờ`:`${hh} giờ ${Math.floor(ms%36e5/6e4)} phút`;
   $("next-what").textContent=nx.what;
