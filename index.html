@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: banner masthead → sticky tab bar → one column of sections (max 1080px); December calendar is the anchor of the plan tab */
+/* Layout: banner masthead → sticky tab bar → one column of sections (max 1080px); the calendar is the anchor of the plan tab */
 :root{
   --bg:#FBF8F7; --surface:#FFFFFF; --sunken:#F4EEEE; --fg:#1E1214; --muted:#6B585B; --line:#E6D9DA;
   --accent:#B0121E; --accent-ink:#FFFFFF; --accent-soft:#F8E4E5;
@@ -129,6 +129,7 @@ section{display:grid;gap:14px;min-width:0}
 .day.blank{background:transparent}
 .day.p1{background:var(--w1)} .day.p2{background:var(--w2)} .day.p3{background:var(--w3)} .day.p4{background:var(--w4)} .day.p6{background:var(--w6)}
 .day.p5{background:var(--w5);color:var(--accent-ink)}
+.day.off{background:repeating-linear-gradient(135deg,var(--sunken) 0 6px,var(--line) 6px 8px);color:var(--muted)}
 .day.today{outline:2px solid var(--fg);outline-offset:1px}
 .day .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:4px;vertical-align:1px}
 .day.p5 .dot{background:var(--accent-ink)}
@@ -187,6 +188,8 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px sol
 tr:last-child td{border-bottom:0}
 th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--sunken);white-space:nowrap}
 td.k{font-weight:600;white-space:nowrap}
+td.t{font-weight:600;min-width:120px}
+tr.sum td{font-weight:700;background:var(--sunken)}
 td .due{font-family:var(--font-mono);white-space:nowrap}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -260,12 +263,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="eyebrow">SFR – Ban Đầu tư Tài chính Nhiệm kỳ 28</div>
         <h1>SFR Capital</h1>
         <p class="sub">SFR Capital được sinh ra nhằm giúp các thành viên SFR chuyển hóa kiến thức từ training vào thực chiến, mang lại góc nhìn và trải nghiệm rõ ràng nhất để các bạn tự tin đi tiếp trên hành trình Đầu tư Tài chính. Không còn dừng lại ở lý thuyết, đây là nơi đòi hỏi một bản lĩnh vững chắc khi các thành viên cùng quan sát thị trường, phân tích, tranh luận và trực tiếp để ra quyết định đầu tư dựa trên nguồn vốn thật.</p>
-        <p class="phase-now"><span>Tháng 12/2026 · Foundation</span> Vietnam Macroeconomy &amp; Industry Landscape</p>
+        <p class="phase-now"><span>Đến 06/01/2027 · Foundation</span> Vietnam Macroeconomy &amp; Industry Landscape</p>
         <div class="facts">
-          <span class="fact"><b>01/12 – 26/12</b>/2026</span>
+          <span class="fact"><b>01/12/2026 – 06/01/2027</b></span>
           <span class="fact"><b>05</b> team · <b>29</b> thành viên</span>
-          <span class="fact key">Nộp report <b>19/12</b></span>
-          <span class="fact key">Thuyết trình <b>26/12</b></span>
+          <span class="fact key">Nộp report <b>23:59 · 06/01/2027</b></span>
+          <span class="fact key">Hình thức <b>slide deck</b>, không thuyết trình</span>
         </div>
       </div>
       <div class="next" id="next" aria-live="polite">
@@ -292,14 +295,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <!-- ============ LỘ TRÌNH ============ -->
   <div class="view" id="v-lo-trinh">
     <div class="notice">
+      <b>Cập nhật 26/12: hạn nộp report dời sang 23:59 ngày 06/01/2027</b>
+      <p>Lịch được dời vì các bạn đã tạm dừng từ 16/12 để thi. Foundation không còn buổi thuyết trình: mỗi team chỉ nộp <b>01 report dạng slide deck</b>, giống báo cáo của các công ty chứng khoán. Yêu cầu cụ thể ở <a href="#de-bai">tab Đề bài</a>.</p>
+    </div>
+    <div class="notice">
       <b>Foundation chỉ phân tích tổng quan</b>
       <p>Cả 05 team cùng nghiên cứu một phạm vi chung: vĩ mô Việt Nam và toàn bộ 05 ngành. Đây chưa phải giai đoạn viết báo cáo khuyến nghị mua/bán, đặt giá mục tiêu hay định giá chuyên sâu từng doanh nghiệp.</p>
     </div>
 
     <section>
       <div class="section-head">
-        <span class="eyebrow">Lịch Foundation · 01/12 – 31/12/2026</span>
-        <h2>Hai mốc chính: nộp report 19/12 và thuyết trình 26/12</h2>
+        <span class="eyebrow">Lịch Foundation · 01/12/2026 – 06/01/2027</span>
+        <h2>Mốc còn lại: nộp report trước 23:59 ngày 06/01/2027</h2>
       </div>
       <div class="cal" id="cal"></div>
       <ol class="milestones" id="milestones"></ol>
@@ -307,9 +314,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <span><i style="background:var(--w1)"></i>Phần 1 · Vĩ mô</span>
         <span><i style="background:var(--w2)"></i>Phần 2 · 05 ngành</span>
         <span><i style="background:var(--w3)"></i>Phần 3–4</span>
-        <span><i style="background:var(--w4)"></i>Chuẩn bị thuyết trình</span>
-        <span><i style="background:var(--w5)"></i>Nộp report &amp; thuyết trình</span>
-        <span><i style="background:var(--w6)"></i>Tổng kết</span>
+        <span><i class="day off" style="min-height:0;padding:0"></i>Tạm dừng vì lịch thi</span>
+        <span><i style="background:var(--w4)"></i>Hoàn thiện slide deck</span>
+        <span><i style="background:var(--w5)"></i>Nộp report</span>
+        <span><i style="background:var(--w6)"></i>Sau hạn nộp</span>
         <span><span class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block"></span>Mốc quan trọng</span>
       </div>
     </section>
@@ -318,7 +326,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="section-head">
         <span class="eyebrow">Lộ trình triển khai</span>
         <h2>Gợi ý tiến độ</h2>
-        <p class="lede">Hai lần nộp: bài giữa kỳ ngày 13/12 và report ngày 19/12. Cách chia thời gian dưới đây là gợi ý để team sắp xếp công việc.</p>
+        <p class="lede">Bài giữa kỳ đã nộp ngày 13/12. Phần việc còn lại là report, hạn 23:59 ngày 06/01/2027. Cách chia thời gian dưới đây là gợi ý; bạn nào còn lịch thi thì team tự sắp xếp lại, miễn nộp đúng hạn.</p>
       </div>
       <div class="phases">
         <article class="phase">
@@ -330,27 +338,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div class="body"><h3>Phần 2 · Tổng quan 05 ngành</h3><p class="muted">Viết 05 ngành theo cùng một cấu trúc và xác định các driver vĩ mô chính của từng ngành.</p>
             <div class="checkpoint"><b>Nộp bài giữa kỳ · 13/12, 23:59.</b> Tóm tắt tình hình vĩ mô Việt Nam và bảng driver chính của 05 ngành (xem tab Đề bài).</div></div>
         </article>
-        <article class="phase key">
-          <div class="tag"><span class="swatch" style="background:var(--w3)"></span><span class="lbl">Giai đoạn 3</span><span class="dates">14 – 19/12</span></div>
-          <div class="body"><h3>Phần 3 · Phân tích Vĩ mô → Ngành &amp; Phần 4 · Outlook 2027</h3><p class="muted">Phân tích driver vĩ mô của từng ngành, viết triển vọng 2027 và hoàn thiện report.</p>
-            <div class="checkpoint"><b>Nộp report · 19/12, 23:59.</b> Một file duy nhất (Word/PDF hoặc Excel) gồm đủ 04 phần.</div></div>
+        <article class="phase">
+          <div class="tag"><span class="swatch" style="background:var(--line)"></span><span class="lbl">Tạm dừng</span><span class="dates">16 – 26/12</span></div>
+          <div class="body"><h3>Nghỉ để thi</h3><p class="muted">Phần 3 và Phần 4 bắt đầu từ 14/12, sau đó cả 05 team tạm dừng vì lịch thi.</p></div>
         </article>
         <article class="phase">
-          <div class="tag"><span class="swatch" style="background:var(--w4)"></span><span class="lbl">Giai đoạn 4</span><span class="dates">20 – 25/12</span></div>
-          <div class="body"><h3>Chuẩn bị thuyết trình</h3><p class="muted">Làm slide từ report, phân công người trình bày và chuẩn bị Q&amp;A. Không cần nộp slide trước.</p></div>
-        </article>
-        <article class="phase key">
-          <div class="tag"><span class="swatch" style="background:var(--w5)"></span><span class="lbl">Thuyết trình</span><span class="dates">26/12</span></div>
-          <div class="body"><h3>Final presentation &amp; đánh giá cá nhân</h3>
+          <div class="tag"><span class="swatch" style="background:var(--w4)"></span><span class="lbl">Giai đoạn 3</span><span class="dates">27/12 – 05/01</span></div>
+          <div class="body"><h3>Phần 3, Phần 4 và dựng slide deck</h3>
             <ul class="clean">
-              <li>Mỗi team trình bày 15 phút và Q&amp;A 10 phút.</li>
-              <li>Bài kiểm tra cá nhân diễn ra trong cùng ngày.</li>
-              <li>Khung giờ trình bày của từng team sẽ được thông báo trước ngày 26/12.</li>
+              <li><b>27 – 29/12:</b> hoàn thành Phần 3–4, thống nhất kết luận chính của từng slide.</li>
+              <li><b>30/12 – 03/01:</b> dựng slide và biểu đồ.</li>
+              <li><b>04 – 05/01:</b> rà soát số liệu, nguồn, lỗi trình bày và xuất PDF.</li>
             </ul></div>
         </article>
+        <article class="phase key">
+          <div class="tag"><span class="swatch" style="background:var(--w5)"></span><span class="lbl">Nộp report</span><span class="dates">06/01/2027</span></div>
+          <div class="body"><h3>Nộp slide deck trước 23:59</h3><p class="muted">Một file PDF gồm đủ 04 phần, tải vào thư mục của team. Không có buổi thuyết trình.</p></div>
+        </article>
         <article class="phase">
-          <div class="tag"><span class="swatch" style="background:var(--w6)"></span><span class="lbl">Tổng kết</span><span class="dates">27 – 31/12</span></div>
-          <div class="body"><h3>Phản hồi kết quả và nguyện vọng ngành</h3><p class="muted">Phản hồi kết quả Foundation và thu nguyện vọng ngành (hạn 31/12). Ngành của từng team sẽ được công bố khi kỳ tiếp theo bắt đầu.</p></div>
+          <div class="tag"><span class="swatch" style="background:var(--w6)"></span><span class="lbl">Tổng kết</span><span class="dates">Sau 06/01</span></div>
+          <div class="body"><h3>Phản hồi kết quả và nguyện vọng ngành</h3><p class="muted">Phản hồi kết quả Foundation và thu nguyện vọng ngành. Lịch cụ thể sẽ được thông báo trên group chung. Ngành của từng team sẽ được công bố khi kỳ tiếp theo bắt đầu.</p></div>
         </article>
       </div>
     </section>
@@ -363,7 +370,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <div class="culture">
         <div class="panel"><span class="tagline">MỖI 2 TUẦN</span><h4>Cập nhật tiến độ lên group chung</h4><p>Mỗi team đăng một cập nhật ngắn lên group chung SFR Capital: đã làm được gì, sắp làm gì, đang vướng ở đâu. Các team khác đọc được để học hỏi và hỗ trợ nhau.</p></div>
-        <div class="panel"><span class="tagline">CUỐI MỖI KỲ</span><h4>Nộp report và thuyết trình</h4><p>Kết thúc mỗi kỳ, mỗi team nộp report phân tích ngành đang được giao và trình bày trước cả nhóm. Riêng Foundation, report là phần tổng quan vĩ mô và 05 ngành.</p></div>
+        <div class="panel"><span class="tagline">CUỐI MỖI KỲ</span><h4>Nộp report và thuyết trình</h4><p>Kết thúc mỗi kỳ, mỗi team nộp report phân tích ngành đang được giao và trình bày trước cả nhóm. Riêng Foundation, report là phần tổng quan vĩ mô và 05 ngành, nộp dạng slide deck và không thuyết trình.</p></div>
         <div class="panel"><span class="tagline">SAU MỖI KỲ</span><h4>Đổi team, đổi ngành</h4><p>Thành viên được xếp lại vào team mới và các team chuyển sang ngành mới, để mỗi người trải qua nhiều ngành và làm việc với nhiều bạn khác nhau trong nhiệm kỳ.</p></div>
         <div class="panel"><span class="tagline">MỌI LÚC</span><h4>Sharing for Receiving</h4><p>Đúng với tinh thần của SFR: mỗi bạn chia sẻ lại phần mình nghiên cứu cho cả team, và các team phản biện chéo lẫn nhau. Chia sẻ càng nhiều, mỗi người nhận lại càng nhiều, kể cả về những ngành ngoài phần mình trực tiếp làm.</p></div>
       </div>
@@ -387,8 +394,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <!-- ============ ĐỀ BÀI ============ -->
   <div class="view" id="v-de-bai" hidden>
     <div class="notice">
-      <b>Một report, một buổi thuyết trình</b>
-      <p>Mỗi team nộp <b>01 report</b> (Word/PDF hoặc Excel) trước <b>23:59 ngày 19/12</b>, sau đó thuyết trình vào <b>26/12</b>. Giữa kỳ, ngày <b>13/12</b>, các team nộp một bài ngắn về vĩ mô và driver của 05 ngành. Report đi theo cấu trúc 04 phần dưới đây. Phần mô tả, chỉ báo và độ dài là gợi ý để các bạn định hướng; team tự quyết cách triển khai, miễn bám đúng cấu trúc.</p>
+      <b>Một report dạng slide deck, không thuyết trình</b>
+      <p>Mỗi team nộp <b>01 slide deck (PDF)</b> trước <b>23:59 ngày 06/01/2027</b>, đi theo cấu trúc 04 phần dưới đây. Phần mô tả, chỉ báo và số slide là gợi ý để các bạn định hướng; team tự quyết cách triển khai, miễn bám đúng cấu trúc và các yêu cầu về output.</p>
     </div>
 
     <section>
@@ -398,12 +405,55 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <div class="prose">
         <p>Bốn phần của report nối tiếp nhau. Phần 1 dựng bức tranh vĩ mô. Phần 2 giải thích từng ngành vận hành và kiếm tiền như thế nào. Phần 3 nối hai phần trước bằng cách chỉ ra yếu tố vĩ mô nào thực sự chi phối từng ngành. Phần 4 dùng toàn bộ kết quả đó để đưa ra góc nhìn cho năm 2027.</p>
-        <p>Report tốt không phải là report dài hay nhiều biểu đồ, mà là report mà mỗi con số đều dẫn tới một nhận định. Sau mỗi bảng hoặc biểu đồ, hãy viết 2–3 câu trả lời câu hỏi "vậy thì sao?". Tổng độ dài gợi ý khoảng 20–30 trang Word, hoặc một file Excel mỗi phần một sheet, có phần nhận định viết ngay trong sheet.</p>
+        <p>Report tốt không phải là report dài hay nhiều biểu đồ, mà là report mà mỗi con số đều dẫn tới một nhận định. Bên cạnh mỗi bảng hoặc biểu đồ, hãy viết 2–3 ý ngắn trả lời câu hỏi "vậy thì sao?".</p>
       </div>
     </section>
 
     <section class="part">
-      <div class="part-head"><span class="part-no">GIỮA KỲ · 13/12</span><h2>Bài nộp giữa kỳ</h2><span class="part-meta">Gợi ý: 3–5 trang</span></div>
+      <div class="part-head"><span class="part-no">OUTPUT</span><h2>Yêu cầu với slide deck</h2><span class="part-meta">Khoảng 22–28 slide, chưa tính phụ lục</span></div>
+      <div class="prose">
+        <p>Báo cáo vĩ mô của các công ty chứng khoán có chung một cách làm: trang đầu nêu ngay kết luận, mỗi slide nói một ý, và mọi con số đều có nguồn. Vì không có buổi thuyết trình, slide deck phải tự giải thích được: người đọc chỉ cần mở file là hiểu.</p>
+        <h4>06 yêu cầu bắt buộc</h4>
+        <ul class="steps">
+          <li><span><b>Tóm tắt ngay đầu report.</b> Một slide gồm 3–5 kết luận chính và bảng chỉ báo vĩ mô: số thực tế 2024–2025, ước tính 2026, dự báo 2027.</span></li>
+          <li><span><b>Tiêu đề slide là một kết luận.</b> Đọc riêng các tiêu đề cũng phải hiểu được mạch report.</span></li>
+          <li><span><b>Mỗi slide một ý.</b> 1–2 biểu đồ hoặc bảng, kèm 2–3 ý ngắn giải thích vì sao và điều đó dẫn tới đâu.</span></li>
+          <li><span><b>Có nguồn dưới mọi biểu đồ và bảng.</b> Ghi tên nguồn và kỳ dữ liệu. Số ước tính ghi E, số dự báo ghi F; dự báo lấy của tổ chức khác thì ghi rõ tên tổ chức.</span></li>
+          <li><span><b>Kịch bản và ngành trình bày bằng bảng so sánh.</b> Một bảng 03 kịch bản 2027 và một bảng triển vọng 05 ngành theo 03 mức: tích cực, trung lập, tiêu cực.</span></li>
+          <li><span><b>Slide cuối ghi nguồn và người phụ trách.</b> Nêu ai làm phần nào, danh sách nguồn chính và một câu miễn trừ trách nhiệm.</span></li>
+        </ul>
+        <div class="example"><b>Ví dụ tiêu đề:</b> thay vì "Xuất khẩu Việt Nam", Vietcap viết "Tăng trưởng xuất khẩu vẫn mạnh dù nền so sánh cao".</div>
+        <h4>Khung slide gợi ý</h4>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Phần</th><th>Số slide</th><th>Nội dung</th></tr></thead>
+        <tbody>
+          <tr><td class="t">Mở đầu</td><td class="mono">2</td><td>Bìa; tóm tắt kết luận và bảng chỉ báo</td></tr>
+          <tr><td class="t">Phần 1 · Vĩ mô</td><td class="mono">5–6</td><td>06 nhóm chỉ báo, chính sách điều hành, vị trí trong chu kỳ</td></tr>
+          <tr><td class="t">Phần 2 · 05 ngành</td><td class="mono">5–10</td><td>1–2 slide mỗi ngành, cùng một bố cục để dễ so sánh</td></tr>
+          <tr><td class="t">Phần 3 · Vĩ mô → Ngành</td><td class="mono">6</td><td>1 slide mỗi ngành, 1 slide so sánh 05 ngành</td></tr>
+          <tr><td class="t">Phần 4 · Outlook 2027</td><td class="mono">3</td><td>03 kịch bản; triển vọng 05 ngành; rủi ro và chỉ báo theo dõi</td></tr>
+          <tr><td class="t">Kết</td><td class="mono">1</td><td>Nguồn, người phụ trách, miễn trừ trách nhiệm</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose">
+        <p>Làm bằng PowerPoint, Google Slides hay Canva đều được: khổ ngang 16:9, chữ nội dung từ 12pt trở lên, thống nhất font và màu trong cả deck. Số liệu chi tiết đưa vào phụ lục.</p>
+        <h4>Báo cáo mẫu nên xem</h4>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Báo cáo</th><th>Nên học điều gì</th></tr></thead>
+        <tbody>
+          <tr><td class="t"><a href="https://finance.vietstock.vn/downloadedoc/23488" target="_blank" rel="noopener">Vietcap · Chiến lược 2027 ↗</a></td><td>Trang 5–8: tóm tắt vĩ mô, động lực, rủi ro và yếu tố hỗ trợ. Cách đặt tiêu đề là kết luận.</td></tr>
+          <tr><td class="t"><a href="https://finance.vietstock.vn/downloadedoc/23558" target="_blank" rel="noopener">MBS · Chiến lược 2027 ↗</a></td><td>Trang 19: bảng 03 kịch bản vĩ mô 2027. Từ trang 34: bảng triển vọng ngành theo 03 mức.</td></tr>
+          <tr><td class="t"><a href="https://finance.vietstock.vn/downloadedoc/18590" target="_blank" rel="noopener">Vietcap · Cập nhật vĩ mô 01/2026 ↗</a></td><td>Trang 1: thông điệp chính, bảng số liệu và bảng dự báo trên cùng một trang.</td></tr>
+          <tr><td class="t"><a href="https://acbs.com.vn/acbsmedia/2026/01/202601_MacroUpdate_VN.pdf" target="_blank" rel="noopener">ACBS · Cập nhật vĩ mô 12/2025 ↗</a></td><td>Chỉ 11 trang: mỗi trang một chủ đề, phần lớn có 2–4 biểu đồ, ghi nguồn bên dưới.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:.88rem">Chỉ học cách trình bày và cách lập luận, không chép nội dung. Một số báo cáo có khuyến nghị cổ phiếu; report Foundation thì không.</p>
+    </section>
+
+    <section class="part">
+      <div class="part-head"><span class="part-no">GIỮA KỲ · 13/12</span><h2>Bài nộp giữa kỳ</h2><span class="part-meta">Đã qua hạn · dùng lại cho Phần 1 và Phần 3</span></div>
       <div class="prose">
         <p><b>Mục đích.</b> Trước khi đi vào phân tích sâu ở Phần 3 và Phần 4, team chốt lại hai thứ làm nền cho cả report: bức tranh vĩ mô Việt Nam và các yếu tố vĩ mô chi phối từng ngành. Bài giữa kỳ ngắn, không cần trau chuốt hình thức.</p>
         <ul class="steps">
@@ -414,12 +464,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </section>
 
     <section class="part">
-      <div class="part-head"><span class="part-no">PHẦN 1</span><h2>Vĩ mô Việt Nam</h2><span class="part-meta">Gợi ý: 4–6 trang</span></div>
+      <div class="part-head"><span class="part-no">PHẦN 1</span><h2>Vĩ mô Việt Nam</h2><span class="part-meta">Gợi ý: 5–6 slide</span></div>
       <div class="prose">
         <p><b>Mục đích.</b> Hiểu nền kinh tế Việt Nam đang ở giai đoạn nào của chu kỳ: tăng trưởng đang tăng tốc hay chậm lại, động lực chính đến từ tiêu dùng, đầu tư hay xuất khẩu, và chính sách đang hỗ trợ hay thắt chặt. Đây là nền móng cho Phần 3 và Phần 4.</p>
         <h4>Nên trình bày</h4>
         <ul class="steps">
-          <li><span><b>Bức tranh chung.</b> Mở đầu bằng một đoạn tóm tắt: tăng trưởng GDP 03 năm gần nhất, động lực tăng trưởng và vị trí hiện tại trong chu kỳ.</span></li>
+          <li><span><b>Bức tranh chung.</b> Mở đầu bằng một slide tóm tắt: tăng trưởng GDP 03 năm gần nhất, động lực tăng trưởng và vị trí hiện tại trong chu kỳ.</span></li>
           <li><span><b>Diễn biến 06 nhóm chỉ báo.</b> Với mỗi nhóm, trình bày số liệu, giải thích vì sao chỉ báo thay đổi như vậy và nhận định xu hướng sắp tới. Tránh chỉ liệt kê số.</span></li>
           <li><span><b>Chính sách điều hành.</b> Định hướng chính sách tiền tệ của Ngân hàng Nhà nước (lãi suất, tín dụng, tỷ giá) và chính sách tài khóa (đầu tư công, thuế), cùng ý nghĩa của chúng với nền kinh tế.</span></li>
           <li><span><b>Kết luận phần.</b> 3–5 điểm chính về vĩ mô mà team sẽ mang sang Phần 3 và Phần 4.</span></li>
@@ -436,13 +486,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <tr><td class="k">Thị trường vốn</td><td>VN-Index, thanh khoản, dòng vốn ngoại</td><td>Thị trường đang phản ánh kỳ vọng gì về nền kinh tế?</td></tr>
         </tbody>
       </table></div>
-      <p class="muted" style="font-size:.88rem">Nguồn gợi ý: Tổng cục Thống kê, Ngân hàng Nhà nước, Bộ Tài chính, Tổng cục Hải quan, HOSE/HNX. Nên ghi nguồn và kỳ dữ liệu dưới mỗi bảng, biểu đồ.</p>
+      <p class="muted" style="font-size:.88rem">Nguồn gợi ý: Cục Thống kê, Ngân hàng Nhà nước, Bộ Tài chính, Cục Hải quan, HOSE/HNX. Ghi nguồn và kỳ dữ liệu dưới mỗi bảng, biểu đồ.</p>
     </section>
 
     <section class="part">
-      <div class="part-head"><span class="part-no">PHẦN 2</span><h2>Tổng quan 05 ngành</h2><span class="part-meta">Gợi ý: 2–3 trang mỗi ngành</span></div>
+      <div class="part-head"><span class="part-no">PHẦN 2</span><h2>Tổng quan 05 ngành</h2><span class="part-meta">Gợi ý: 1–2 slide mỗi ngành</span></div>
       <div class="prose">
-        <p><b>Mục đích.</b> Trước khi bàn vĩ mô tác động thế nào, cần hiểu ngành đó vận hành và kiếm tiền ra sao. Cả 05 ngành (Ngân hàng, Công nghiệp, Bất động sản, Dịch vụ tài chính, Tiêu dùng &amp; Bán lẻ) đều viết theo cùng 06 mục để dễ so sánh.</p>
+        <p><b>Mục đích.</b> Trước khi bàn vĩ mô tác động thế nào, cần hiểu ngành đó vận hành và kiếm tiền ra sao. Cả 05 ngành (Ngân hàng, Công nghiệp, Bất động sản, Dịch vụ tài chính, Tiêu dùng &amp; Bán lẻ) đều trình bày theo cùng 06 mục để dễ so sánh. Mục nào không đủ chỗ thì đưa số liệu chi tiết vào phụ lục.</p>
         <h4>06 mục cho mỗi ngành</h4>
         <ul class="steps">
           <li><span><b>Định nghĩa &amp; phân khúc.</b> Ngành gồm những mảng nào và team tập trung vào mảng nào. Ví dụ Bất động sản có nhà ở, khu công nghiệp, bán lẻ và văn phòng; mỗi mảng có chu kỳ rất khác nhau.</span></li>
@@ -466,7 +516,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </section>
 
     <section class="part">
-      <div class="part-head"><span class="part-no">PHẦN 3</span><h2>Phân tích Vĩ mô → Ngành</h2><span class="part-meta">Gợi ý: 1–2 trang mỗi ngành</span></div>
+      <div class="part-head"><span class="part-no">PHẦN 3</span><h2>Phân tích Vĩ mô → Ngành</h2><span class="part-meta">Gợi ý: 1 slide mỗi ngành + 1 slide so sánh</span></div>
       <div class="prose">
         <p><b>Mục đích.</b> Đây là phần quan trọng nhất của report: nối bức tranh vĩ mô ở Phần 1 với từng ngành ở Phần 2. Thay vì liệt kê mọi yếu tố vĩ mô, hãy chọn ra những yếu tố thực sự chi phối từng ngành và giải thích cơ chế tác động.</p>
         <h4>Với mỗi ngành, phân tích theo 04 bước</h4>
@@ -477,7 +527,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <li><span><b>KPI theo dõi.</b> 1–3 chỉ số giúp kiểm chứng nhận định khi có dữ liệu mới.</span></li>
         </ul>
         <div class="example"><b>Ví dụ (Bất động sản):</b> Driver là lãi suất cho vay. Khi lãi suất mua nhà giảm, khả năng chi trả của người mua tăng và chi phí vốn của chủ đầu tư giảm, từ đó doanh số bán hàng (presales) cải thiện, thường sau một độ trễ vài quý. KPI theo dõi: lãi suất cho vay mua nhà, tỷ lệ hấp thụ, presales của các chủ đầu tư lớn.</div>
-        <p>Cuối phần, nên có một đoạn so sánh giữa các ngành: ngành nào nhạy nhất với lãi suất, với tỷ giá, với nhu cầu toàn cầu. Đoạn này sẽ là đầu vào trực tiếp cho Phần 4.</p>
+        <p>Cuối phần, nên có một slide so sánh giữa các ngành: ngành nào nhạy nhất với lãi suất, với tỷ giá, với nhu cầu toàn cầu. Slide này sẽ là đầu vào trực tiếp cho Phần 4.</p>
       </div>
       <div class="tbl"><table>
         <thead><tr><th>Ngành</th><th>Driver gợi ý</th><th>KPI gợi ý</th></tr></thead>
@@ -492,7 +542,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </section>
 
     <section class="part">
-      <div class="part-head"><span class="part-no">PHẦN 4</span><h2>Outlook 2027</h2><span class="part-meta">Gợi ý: 3–5 trang</span></div>
+      <div class="part-head"><span class="part-no">PHẦN 4</span><h2>Outlook 2027</h2><span class="part-meta">Gợi ý: 3 slide</span></div>
       <div class="prose">
         <p><b>Mục đích.</b> Từ ba phần trước, đưa ra góc nhìn có điều kiện về năm 2027: nếu vĩ mô diễn biến theo hướng này, ngành nào hưởng lợi, ngành nào chịu áp lực. Phần này không cần khuyến nghị mua/bán hay giá mục tiêu cổ phiếu.</p>
         <ul class="steps">
@@ -504,31 +554,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </section>
 
     <section class="part">
-      <div class="part-head"><span class="part-no">THUYẾT TRÌNH</span><h2>26/12</h2><span class="part-meta">15 phút + 10 phút Q&amp;A</span></div>
-      <div class="prose">
-        <p>Slide tóm tắt lại report, không cần nộp trước. Nên tập trung vào insight thay vì chép lại report. Phân bổ thời gian gợi ý: vĩ mô khoảng 3 phút, 05 ngành và driver khoảng 7 phút, Outlook 2027 khoảng 3 phút, kết luận 2 phút.</p>
-        <p>Trong Q&amp;A, bất kỳ thành viên nào cũng có thể được hỏi về bất kỳ ngành nào, nên cả team nên nắm toàn bộ report chứ không chỉ phần mình viết.</p>
-      </div>
-    </section>
-
-    <section class="part">
-      <div class="part-head"><span class="part-no">ĐÁNH GIÁ</span><h2>Cách chấm điểm</h2></div>
-      <div class="two">
-        <div class="tbl"><table>
-          <thead><tr><th>Report &amp; thuyết trình</th><th>Trọng số</th></tr></thead>
-          <tbody>
-            <tr><td>Hiểu biết vĩ mô (Phần 1)</td><td class="k mono">20%</td></tr>
-            <tr><td>Kiến thức 05 ngành (Phần 2)</td><td class="k mono">25%</td></tr>
-            <tr><td>Phân tích vĩ mô → ngành &amp; outlook (Phần 3–4)</td><td class="k mono">25%</td></tr>
-            <tr><td>Chất lượng dữ liệu &amp; nghiên cứu</td><td class="k mono">15%</td></tr>
-            <tr><td>Trình bày &amp; Q&amp;A</td><td class="k mono">15%</td></tr>
-          </tbody>
-        </table></div>
-        <div class="panel">
-          <h4>Đánh giá cá nhân (26/12)</h4>
-          <p>Dự kiến 20–25 câu trắc nghiệm và 03 câu hỏi ngắn về nội dung 04 phần, để mỗi thành viên kiểm tra lại mức độ hiểu của mình về cả vĩ mô lẫn 05 ngành.</p>
-        </div>
-      </div>
+      <div class="part-head"><span class="part-no">ĐÁNH GIÁ</span><h2>Cách chấm điểm</h2><span class="part-meta">Thang 100 điểm, chấm trên slide deck</span></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Đạt điểm cao khi</th></tr></thead>
+        <tbody>
+          <tr><td class="t">Vĩ mô Việt Nam (Phần 1)</td><td class="k mono">20</td><td>Nói rõ nền kinh tế đang ở đâu trong chu kỳ và giải thích được vì sao, không chỉ liệt kê số.</td></tr>
+          <tr><td class="t">Tổng quan 05 ngành (Phần 2)</td><td class="k mono">20</td><td>Đủ 05 ngành theo cùng một bố cục, đúng KPI và cách định giá đặc thù của từng ngành.</td></tr>
+          <tr><td class="t">Vĩ mô → Ngành &amp; Outlook 2027 <span style="white-space:nowrap">(Phần 3–4)</span></td><td class="k mono">30</td><td>Kênh truyền dẫn rõ từng bước. Kịch bản có giả định bằng số và dẫn tới kết luận cho từng ngành.</td></tr>
+          <tr><td class="t">Dữ liệu &amp; nguồn</td><td class="k mono">15</td><td>Số liệu mới và nhất quán giữa các slide, có nguồn và kỳ dữ liệu, tách rõ thực tế, ước tính và dự báo.</td></tr>
+          <tr><td class="t">Chất lượng slide deck</td><td class="k mono">15</td><td>Đúng 06 yêu cầu về output. Người đọc hiểu được report mà không cần nghe trình bày.</td></tr>
+          <tr class="sum"><td>Tổng</td><td class="mono">100</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="font-size:.88rem">Bài kiểm tra cá nhân không còn vào ngày 26/12. Nếu tổ chức, lịch mới sẽ được thông báo trên group chung.</p>
     </section>
   </div>
 
@@ -538,7 +576,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="section-head">
         <span class="eyebrow">Phân team Kỳ Foundation</span>
         <h2>05 team, 29 thành viên</h2>
-        <p class="lede">Đây là danh sách phân team cho Kỳ Foundation sắp tới (01/12–26/12/2026). Trong kỳ này, team chưa gắn với ngành nào. Từ kỳ sau, team sẽ được xếp lại theo cơ cấu luân chuyển ở tab Lộ trình. Mỗi team có 01 Team Lead, 01 Vice Lead, các thành viên còn lại là Analyst.</p>
+        <p class="lede">Đây là danh sách phân team cho Kỳ Foundation (01/12/2026 – 06/01/2027). Trong kỳ này, team chưa gắn với ngành nào. Từ kỳ sau, team sẽ được xếp lại theo cơ cấu luân chuyển ở tab Lộ trình. Mỗi team có 01 Team Lead, 01 Vice Lead, các thành viên còn lại là Analyst.</p>
       </div>
       <div class="finder">
         <label for="find">Tìm tên của bạn
@@ -557,7 +595,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="tbl"><table>
         <thead><tr><th>Vai trò</th><th>Trách nhiệm</th></tr></thead>
         <tbody>
-          <tr><td class="k">Team Lead</td><td>Điều phối chung; thống nhất storyline; bảo đảm các phần liên kết; dẫn dắt thảo luận; chịu trách nhiệm chất lượng bài trình bày cuối.</td></tr>
+          <tr><td class="k">Team Lead</td><td>Điều phối chung; thống nhất storyline; bảo đảm các phần liên kết; dẫn dắt thảo luận; chịu trách nhiệm chất lượng slide deck cuối.</td></tr>
           <tr><td class="k">Vice Lead</td><td>Theo dõi timeline và task tracker; tổng hợp tiến độ; kiểm tra nguồn, đơn vị, kỳ dữ liệu; rà soát nhất quán giữa các deliverables; nộp bài đúng hạn.</td></tr>
           <tr><td class="k">Analyst</td><td>Thực hiện các đầu việc nghiên cứu được team phân công; tham gia Sharing for Receiving: chia sẻ phần mình làm, đọc và phản biện chéo nội dung của cả 05 ngành.</td></tr>
         </tbody>
@@ -576,7 +614,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="ws">
         <div class="ws-tree" aria-label="Cấu trúc workspace">
           <div class="ws-row root"><span class="ws-ico">▣</span>SFR Capital – Workspace NK28</div>
-          <div class="ws-row l1 now"><span class="ws-ico">▸</span>01. Foundation (01/12 – 26/12/2026)<span class="ws-tag">Kỳ hiện tại</span></div>
+          <div class="ws-row l1 now"><span class="ws-ico">▸</span>01. Foundation<span class="ws-tag">Kỳ hiện tại</span></div>
           <div class="ws-row l2">Team A · Team B · Team C · Team D · Team E</div>
           <div class="ws-row l1 later"><span class="ws-ico">▸</span>Các kỳ tiếp theo<span class="ws-tag">Mở khi kỳ bắt đầu</span></div>
         </div>
@@ -588,7 +626,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="section-head">
         <span class="eyebrow">Nộp bài · Foundation</span>
         <h2>Tải file vào thư mục của team</h2>
-        <p class="lede">Vice Lead (hoặc người được team phân công) tải file vào đúng thư mục của team mình trong kỳ Foundation: bài giữa kỳ trước <b>23:59 ngày 13/12</b> và report trước <b>23:59 ngày 19/12</b>. Giờ nộp tính theo thời điểm file được tải lên Drive.</p>
+        <p class="lede">Vice Lead (hoặc người được team phân công) tải file vào đúng thư mục của team mình trong kỳ Foundation: report dạng slide deck trước <b>23:59 ngày 06/01/2027</b>. Giờ nộp tính theo thời điểm file được tải lên Drive.</p>
       </div>
       <div class="folders" id="folders"></div>
     </section>
@@ -596,8 +634,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <section>
       <div class="section-head">
         <span class="eyebrow">Quy tắc đặt tên file</span>
-        <h2>TeamA_GiuaKy · TeamA_Report</h2>
-        <p class="lede">Thay A bằng chữ cái của team. Nhận file Word, PDF hoặc Excel.</p>
+        <h2>Report cuối kỳ: TeamA_Report</h2>
+        <p class="lede">Thay A bằng chữ cái của team. Report nộp bằng file PDF xuất từ slide deck.</p>
       </div>
       <div class="tbl"><table>
         <thead><tr><th>Sản phẩm</th><th>Hạn nộp</th><th>Tên file mẫu</th></tr></thead>
@@ -612,9 +650,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <ul class="clean">
         <li>Chỉ tải vào thư mục của team mình; không mở, sửa hay xóa file trong thư mục của team khác.</li>
-        <li>Nếu report có cả Word và Excel đi kèm, đặt tên <span class="mono">TeamA_Report</span> và <span class="mono">TeamA_Data</span>.</li>
-        <li>File tải lên sau 23:59 của ngày hạn (13/12 hoặc 19/12) được ghi nhận là nộp trễ.</li>
-        <li>Nếu làm bằng Google Docs/Sheets, tạo file ngay trong thư mục team và đặt tên theo quy tắc trên.</li>
+        <li>Để file slide gốc và bảng số liệu (nếu có) trong cùng thư mục, đặt tên <span class="mono">TeamA_Slides</span> và <span class="mono">TeamA_Data</span>. File được chấm là bản PDF.</li>
+        <li>Report tải lên sau 23:59 ngày 06/01/2027 được ghi nhận là nộp trễ.</li>
+        <li>Mở lại file PDF trước khi nộp: kiểm tra font, biểu đồ và đường link không bị lỗi.</li>
       </ul>
     </section>
   </div>
@@ -634,7 +672,7 @@ const TEAMS={
 const due=d=>new Date(d+"T23:59:59+07:00");
 const SLOTS=[
  {id:"ck",name:"Bài giữa kỳ: vĩ mô & driver 05 ngành",due:due("2026-12-13")},
- {id:"rp",name:"Report 04 phần (Word/PDF hoặc Excel)",due:due("2026-12-19")}
+ {id:"rp",name:"Report 04 phần dạng slide deck (PDF)",due:due("2027-01-06")}
 ];
 const SLOT=Object.fromEntries(SLOTS.map(s=>[s.id,s]));
 const fmtDT=new Intl.DateTimeFormat("vi-VN",{timeZone:TZ,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
@@ -657,13 +695,13 @@ addEventListener("hashchange",route); route();
 /* ---------- calendar ---------- */
 const KEY=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(d);
 const TODAY=KEY(new Date());
-const EV={"2026-12-01":"Kick-off","2026-12-13":"Nộp bài giữa kỳ","2026-12-19":"Nộp report","2026-12-26":"Thuyết trình · Kiểm tra cá nhân","2026-12-31":"Nguyện vọng ngành"};
-const PH=k=>k<"2026-12-01"?"pre":k<="2026-12-03"?"p1":k<="2026-12-13"?"p2":k<="2026-12-18"?"p3":k==="2026-12-19"?"p5":k<="2026-12-25"?"p4":k==="2026-12-26"?"p5":"p6";
+const EV={"2026-12-01":"Kick-off","2026-12-13":"Nộp bài giữa kỳ","2026-12-16":"Tạm dừng để thi","2026-12-27":"Tiếp tục report","2027-01-06":"Nộp report · 23:59"};
+const PH=k=>k<"2026-12-01"?"pre":k<="2026-12-03"?"p1":k<="2026-12-13"?"p2":k<="2026-12-15"?"p3":k<="2026-12-26"?"off":k<="2027-01-05"?"p4":k==="2027-01-06"?"p5":"p6";
 (function(){
   let h=["T2","T3","T4","T5","T6","T7","CN"].map(d=>`<div class="dow">${d}</div>`).join("");
-  for(let t=Date.UTC(2026,10,30);t<=Date.UTC(2026,11,31);t+=864e5){
+  for(let t=Date.UTC(2026,10,30);t<=Date.UTC(2027,0,10);t+=864e5){
     const d=new Date(t), k=d.toISOString().slice(0,10), dd=k.slice(8), mm=k.slice(5,7);
-    const lab=(dd==="30"&&mm==="11")||(dd==="01"&&mm==="12")?`${dd}<span class="m">/${mm}</span>`:dd;
+    const lab=(dd==="30"&&mm==="11")||dd==="01"?`${dd}<span class="m">/${mm}</span>`:dd;
     h+=`<div class="day ${PH(k)}${k===TODAY?" today":""}"><span class="n">${lab}</span>${EV[k]?`<span class="ev"><span class="dot"></span>${EV[k]}</span>`:""}</div>`;
   }
   $("cal").innerHTML=h;
@@ -673,14 +711,14 @@ const PH=k=>k<"2026-12-01"?"pre":k<="2026-12-03"?"p1":k<="2026-12-13"?"p2":k<="2
 const KEYDATES=[
  {k:"2026-12-01",lab:"01/12",what:"Kick-off",t:new Date("2026-12-01T00:00:00+07:00")},
  {k:"2026-12-13",lab:"13/12",what:"Nộp bài giữa kỳ",t:due("2026-12-13"),dl:1},
- {k:"2026-12-19",lab:"19/12",what:"Nộp report",t:due("2026-12-19"),dl:1,big:1},
- {k:"2026-12-26",lab:"26/12",what:"Thuyết trình",t:new Date("2026-12-26T00:00:00+07:00"),big:1},
- {k:"2026-12-31",lab:"31/12",what:"Nguyện vọng ngành",t:due("2026-12-31")}
+ {k:"2026-12-16",lab:"16/12",what:"Tạm dừng để thi",t:new Date("2026-12-16T00:00:00+07:00")},
+ {k:"2026-12-27",lab:"27/12",what:"Tiếp tục report",t:new Date("2026-12-27T00:00:00+07:00")},
+ {k:"2027-01-06",lab:"06/01",what:"Nộp report (slide deck)",t:due("2027-01-06"),dl:1,big:1}
 ];
 function tickNext(){
-  const now=new Date(); const nx=KEYDATES.find(e=>e.t>now);
+  const now=new Date(); const nx=KEYDATES.find(e=>e.dl&&e.t>now);
   $("keydates").innerHTML=KEYDATES.map(e=>`<li class="${e===nx?"now":e.t<=now?"past":""}${e.big?" big":""}"><span class="kd">${e.lab}</span><span>${e.what}${e.dl?" · 23:59":""}</span></li>`).join("");
-  if(!nx){$("next-when").textContent="Đã kết thúc";$("next-what").textContent="Foundation đã hoàn tất";$("next-date").textContent="";return}
+  if(!nx){$("next-when").textContent="Đã hết hạn nộp";$("next-what").textContent="Kết quả sẽ được thông báo trên group chung";$("next-date").textContent="";return}
   const ms=nx.t-now, d=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5);
   $("next-when").textContent=d>0?`${d} ngày ${hh} giờ`:`${hh} giờ ${Math.floor(ms%36e5/6e4)} phút`;
   $("next-what").textContent=nx.what;
@@ -722,7 +760,7 @@ const FOLDERS={
 $("folders").innerHTML=Object.keys(TEAMS).map(t=>`<a class="folder" href="${FOLDERS[t]}" target="_blank" rel="noopener"><span class="team-letter">Team ${t}</span><span class="muted">Mở thư mục nộp bài ↗</span></a>`).join("");
 const FN={ck:"GiuaKy",rp:"Report"};
 const now=new Date();
-$("naming").innerHTML=SLOTS.map(s=>`<tr${now>s.due?' class="past"':""}><td class="k">${esc(s.name)}</td><td class="mono">${dm(s.due)} · 23:59</td><td class="mono">TeamA_${FN[s.id]}</td></tr>`).join("");
+$("naming").innerHTML=SLOTS.map(s=>`<tr${now>s.due?' class="past"':""}><td class="t">${esc(s.name)}</td><td class="mono">23:59 ${dm(s.due)}</td><td class="mono">TeamA_${FN[s.id]}</td></tr>`).join("");
 })();
 </script>
 
